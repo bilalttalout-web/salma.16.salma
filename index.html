@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Countdown Timer -->
+        <div id="countdown" class="countdown">5</div>
+
+        <!-- Birthday Cake -->
+        <div id="cake-container" class="cake-container">
+            <div class="cake">
+                <div class="candles">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="layer-top"></div>
+                <div class="layer-middle"></div>
+                <div class="layer-bottom"></div>
+            </div>
+        </div>
+
+        <!-- Greeting Text -->
+        <div id="greeting" class="greeting">
+            <div class="roses">🌹 🌹 🌹 🌹 🌹</div>
+            <h1 class="happy-birthday">HAPPY BIRTHDAY<br>SALMA</h1>
+            <div class="roses">🌹 🌹 🌹 🌹 🌹</div>
+            <div id="next-btn" class="next-btn">التالي</div>
+        </div>
+    </div>
+
+    <!-- Red Screen Overlay -->
+    <div id="red-screen" class="red-screen">
+        <div id="cards-container" class="cards-container">
+            <div class="cards">
+                <!-- Data IDs map to our JS object -->
+                <div class="card" data-id="1">
+                    <span class="card-rose">🌹</span>
+                    <div class="card-img-preview" style="background-image: url('image1.jpg');"></div>
+                    <div class="card-title">Message 1</div>
+                </div>
+                <div class="card" data-id="2">
+                    <span class="card-rose">🌹</span>
+                    <div class="card-img-preview" style="background-image: url('image2.jpg');"></div>
+                    <div class="card-title">Message 2</div>
+                </div>
+                <div class="card" data-id="3">
+                    <span class="card-rose">🌹</span>
+                    <div class="card-img-preview" style="background-image: url('image3.jpg');"></div>
+                    <div class="card-title">Message 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Page Overlay -->
+    <div id="message-page" class="message-page">
+        <div class="back-btn" id="back-btn">⬅ Back</div>
+        <div class="message-content">
+            <div class="message-text" id="msg-text"></div>
+            <div class="message-image" id="msg-img"></div>
+        </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

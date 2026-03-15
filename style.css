@@ -1,0 +1,551 @@
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #12080c;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Countdown */
+        .countdown {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #ff4d85;
+            text-shadow: 0 0 20px #ff4d85, 0 0 40px #ff1a66;
+            margin-bottom: 50px;
+            transition: opacity 1s ease;
+            z-index: 5;
+        }
+
+        /* Cake Configuration */
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 260px;
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+            z-index: 5;
+        }
+
+        .cake {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Cake Layers */
+        .layer-bottom {
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 80px;
+            background: linear-gradient(to bottom, #ff7eb3, #ff4c8b);
+            border-radius: 15px;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+        }
+
+        .layer-middle {
+            bottom: 80px;
+            left: 15%;
+            width: 70%;
+            height: 70px;
+            background: linear-gradient(to bottom, #ffa1c5, #ff6b9e);
+            border-radius: 15px;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+        }
+
+        .layer-top {
+            bottom: 150px;
+            left: 25%;
+            width: 50%;
+            height: 60px;
+            background: linear-gradient(to bottom, #ffc4db, #ff91b8);
+            border-radius: 15px;
+            position: absolute;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Candles */
+        .candles {
+            position: absolute;
+            bottom: 210px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            width: 12px;
+            height: 45px;
+            background: repeating-linear-gradient(45deg,
+                    #fff,
+                    #fff 5px,
+                    #ff1a66 5px,
+                    #ff1a66 10px);
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Flame */
+        .flame {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 24px;
+            background: #ffdb58;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px #ffdb58, 0 0 30px #ff8c00, 0 0 45px #ff2a00;
+            animation: flicker 0.1s infinite alternate;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: translateX(-50%) scale(0.95) rotate(-2deg);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.05) rotate(2deg);
+                opacity: 1;
+            }
+        }
+
+        /* Greeting Section */
+        .greeting {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            text-align: center;
+            width: 100%;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .greeting.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .happy-birthday {
+            font-size: 4rem;
+            color: #ffebf0;
+            text-shadow: 0 0 15px #ff1a66, 0 0 30px #ff1a66, 0 0 40px #e6004c;
+            margin: 15px 0;
+            font-family: 'Georgia', serif;
+            letter-spacing: 4px;
+            animation: floatText 4s infinite ease-in-out;
+            line-height: 1.2;
+        }
+
+        @keyframes floatText {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .roses {
+            font-size: 3rem;
+            animation: sway 4s infinite ease-in-out;
+            display: flex;
+            gap: 15px;
+        }
+
+        @keyframes sway {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        /* Next Button */
+        .next-btn {
+            margin-top: 40px;
+            font-size: 2rem;
+            color: white;
+            background: linear-gradient(135deg, #ff1a66, #ff4d85);
+            padding: 15px 50px;
+            border-radius: 40px;
+            display: inline-block;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 26, 102, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            font-family: inherit;
+            animation: pulseBtn 2s infinite;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(255, 26, 102, 0.7);
+        }
+
+        @keyframes pulseBtn {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 26, 102, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 26, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 26, 102, 0);
+            }
+        }
+
+        /* Red Screen & Cards Transition */
+        .red-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #d40000;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .red-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.5s ease 1s, transform 1.5s ease 1s;
+            /* fade in after red screen */
+        }
+
+        .red-screen.active .cards-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cards {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 220px;
+            height: 280px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-rose {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .card-img-preview {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background-color: #ffb3c6;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            color: #d40000;
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        /* Message Page */
+        .message-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            color: #333;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .message-page.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d40000;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+            z-index: 210;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 230, 235, 0.8);
+            border-radius: 30px;
+        }
+
+        .back-btn:hover {
+            color: #ff1a66;
+            transform: translateX(-5px);
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 60px 40px 60px;
+            box-sizing: border-box;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .message-text {
+            flex: 1;
+            font-size: 2rem;
+            line-height: 1.8;
+            font-family: 'Georgia', serif;
+            color: #d40000;
+            background: #fff0f3;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 26, 102, 0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .message-text::before {
+            content: '❝';
+            font-size: 4rem;
+            color: #ffb3c6;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.5;
+        }
+
+        .message-image {
+            flex: 1;
+            height: 80%;
+            background-color: #ffe6eb;
+            border-radius: 25px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .happy-birthday {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .countdown {
+                font-size: 4rem;
+                margin-bottom: 30px;
+            }
+
+            .cake-container {
+                width: 250px;
+                height: 220px;
+            }
+
+            .roses {
+                font-size: 2rem;
+                gap: 10px;
+            }
+
+            .next-btn {
+                font-size: 1.5rem;
+                padding: 12px 40px;
+            }
+
+            body {
+                overflow-y: auto; /* allow scrolling main page if needed on very small height */
+                overflow-x: hidden;
+            }
+
+            .cards-container {
+                width: 100%;
+                margin-top: 50px;
+                margin-bottom: 50px;
+            }
+
+            .red-screen {
+                overflow-y: auto;
+                align-items: flex-start;
+            }
+
+            .cards {
+                gap: 15px;
+                flex-direction: column;
+                padding: 20px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 350px;
+                height: 100px;
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 15px;
+                padding: 15px;
+                align-self: center;
+            }
+
+            .card-rose {
+                margin: 0;
+                font-size: 1.3rem;
+            }
+
+            .card-img-preview {
+                width: 60px;
+                height: 60px;
+                margin: 0;
+                flex-shrink: 0;
+            }
+
+            .card-title {
+                font-size: 1.1rem;
+            }
+
+            .message-content {
+                flex-direction: column;
+                padding: 80px 20px 40px 20px;
+                gap: 20px;
+                height: auto;
+                justify-content: flex-start;
+            }
+
+            .message-text {
+                font-size: 1.2rem;
+                padding: 30px 20px;
+                flex: none;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .message-text::before {
+                font-size: 3rem;
+                top: 5px;
+                left: 10px;
+            }
+
+            .message-image {
+                width: 100%;
+                height: 50vh;
+                min-height: 400px;
+                flex: none;
+            }
+
+            .back-btn {
+                top: 15px;
+                left: 15px;
+                font-size: 1.1rem;
+                padding: 8px 15px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+        }
